@@ -1,0 +1,246 @@
+# DocuMind AI – AI Document Intelligence & Enterprise Knowledge Assistant
+
+## Project Overview
+
+DocuMind AI is an AI-powered Enterprise Knowledge Assistant designed to transform unstructured organizational documents into searchable knowledge.
+
+It enables employees to upload PDF documents, ask questions in natural language and receive contextual, source-backed answers using Retrieval-Augmented Generation (RAG) and Agentic AI.
+
+The platform combines FastAPI, LangGraph, Groq LLM, ChromaDB, PostgreSQL, and Redis to provide intelligent document retrieval, answer generation, source attribution and response caching.
+
+## Project Objective
+
+To develop a RAG-powered agentic knowledge assistant that can:
+
+- Understand employee questions.
+- Identify relevant enterprise information.
+- Retrieve supporting document content.
+- Generate accurate, context-aware responses.
+- Provide references to source documents and page numbers.
+- Manage document knowledge efficiently.
+
+## Key Features
+
+- PDF document upload and processing.
+- Automatic PDF text extraction.
+- Text chunking and embedding generation.
+- Semantic document search.
+- Retrieval-Augmented Generation (RAG).
+- LangGraph-based agent workflow.
+- LLM-based document relevance grading.
+- Context-aware answer generation using Groq.
+- Source attribution with document name and page number.
+- Redis-based response caching.
+- PostgreSQL chat history management.
+- Document rename and delete functionality.
+- FastAPI REST API endpoints.
+- Streamlit web-based dashboard.
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend | FastAPI |
+| API Architecture | REST API |
+| Database | PostgreSQL |
+| Cache | Redis / Memurai |
+| Large Language Model | Groq LLM |
+| Agentic AI Framework | LangGraph |
+| RAG Framework | Custom RAG Pipeline |
+| Vector Database | ChromaDB |
+| Embeddings | Sentence Transformers |
+| PDF Processing | PyMuPDF |
+| ORM | SQLAlchemy |
+| Dashboard | Streamlit |
+| API Testing | Swagger UI |
+| Version Control | Git & GitHub |
+| Deployment | Planned – PaaS |
+
+## System Architecture
+
+1. Users upload PDF documents through the Streamlit dashboard.
+2. FastAPI handles document upload requests.
+3. PyMuPDF extracts text from uploaded PDFs.
+4. Extracted text is divided into smaller chunks.
+5. Sentence Transformers generate vector embeddings.
+6. ChromaDB stores document chunks and embeddings.
+7. Users submit natural language questions through the AI Assistant.
+8. Redis checks whether an answer is already cached.
+9. On a cache miss, LangGraph executes the agent workflow.
+10. ChromaDB retrieves relevant document chunks.
+11. An LLM-based relevance grader evaluates retrieved content.
+12. Groq generates an answer using relevant document context.
+13. The system returns the answer with source document and page references.
+14. PostgreSQL stores the conversation history.
+
+## Project Structure
+
+```text
+AI_Document_Intelligence/
+│
+├── backend/
+│   ├── agent/
+│   │   └── graph.py
+│   │
+│   ├── rag/
+│   │   ├── document_processor.py
+│   │   ├── embeddings.py
+│   │   ├── llm.py
+│   │   ├── pdf_loader.py
+│   │   ├── rag_pipeline.py
+│   │   ├── text_splitter.py
+│   │   └── vector_store.py
+│   │
+│   ├── routes/
+│   │   ├── chat.py
+│   │   ├── search.py
+│   │   └── upload.py
+│   │
+│   ├── config.py
+│   ├── main.py
+│   └── redis_cache.py
+│
+├── database/
+│   ├── connection.py
+│   └── models.py
+│
+├── frontend/
+│   └── app.py
+│
+├── create_tables.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/prathameshdeshpande1553/DocuMind-AI
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd AI_Document_Intelligence
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it in Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+Add your own configuration:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=your_groq_model
+
+DB_USER=your_database_username
+DB_PASSWORD=your_database_password
+DB_HOST=localhost
+DB_PORT=5433
+DB_NAME=documind_ai
+```
+
+Never commit `.env` or expose API keys and database credentials.
+
+### 6. Start Required Services
+
+Ensure PostgreSQL and Redis-compatible Memurai are running.
+
+### 7. Create Database Tables
+
+```bash
+python create_tables.py
+```
+
+### 8. Run FastAPI Backend
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+API Documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 9. Run Streamlit Dashboard
+
+Open another terminal and execute:
+
+```bash
+streamlit run frontend/app.py
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/upload` | Upload PDF documents |
+| GET | `/documents` | List uploaded documents |
+| POST | `/ask` | Ask questions about documents |
+| GET | `/chat-history` | Retrieve chat history |
+| POST | `/search` | Search document chunks |
+| DELETE | `/documents/{document_id}` | Delete a document |
+| PUT | `/documents/{document_id}` | Rename a document |
+| GET | `/health` | Check API health |
+
+## Testing
+
+The following workflows have been tested:
+
+- PDF document retrieval.
+- Relevant question answering.
+- Irrelevant question fallback.
+- Source document and page attribution.
+- Redis cache MISS.
+- Redis cache HIT.
+- PostgreSQL chat history integration.
+
+API testing has been performed through FastAPI Swagger UI. Further Postman validation is planned.
+
+## Project Status
+
+Core application functionality has been implemented and tested locally.
+
+Remaining work includes:
+
+- Additional reliability and error-handling improvements.
+- Postman API testing.
+- Final end-to-end testing.
+- PaaS deployment.
+- Public application and backend API URLs.
+- LinkedIn project progress documentation.
+
+## Future Enhancements
+
+- Support for additional document formats.
+- Advanced agentic workflows.
+- Improved retrieval accuracy.
+- Enterprise authentication and access control.
+- Production deployment and scalability.
+
+## Developer
+
+Developed as an AI Engineering portfolio project to demonstrate practical implementation of Retrieval-Augmented Generation, Agentic AI, backend development, vector databases, and enterprise knowledge management.
