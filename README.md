@@ -1,80 +1,88 @@
-# DocuMind AI – AI Document Intelligence & Enterprise Knowledge Assistant
+# 🤖 DocuMind AI – AI Document Intelligence & Enterprise Knowledge Assistant
 
-## Project Overview
+<p align="center">
+  <b>Transforming Enterprise Documents into Intelligent, Searchable Knowledge</b>
+</p>
+
+---
+
+## 📌 Project Overview
 
 DocuMind AI is an AI-powered Enterprise Knowledge Assistant designed to transform unstructured organizational documents into searchable knowledge.
 
-It enables employees to upload PDF documents, ask questions in natural language and receive contextual, source-backed answers using Retrieval-Augmented Generation (RAG) and Agentic AI.
+It enables employees to upload PDF documents, ask questions in natural language, and receive contextual, source-backed answers using **Retrieval-Augmented Generation (RAG)** and **Agentic AI**.
 
-The platform combines FastAPI, LangGraph, Groq LLM, ChromaDB, PostgreSQL, and Redis to provide intelligent document retrieval, answer generation, source attribution and response caching.
+The platform combines FastAPI, LangGraph, Groq LLM, ChromaDB, PostgreSQL, and Redis to provide intelligent document retrieval, answer generation, source attribution, and response caching.
 
-## Project Objective
+## 🎯 Project Objective
 
 To develop a RAG-powered agentic knowledge assistant that can:
 
-- Understand employee questions.
-- Identify relevant enterprise information.
-- Retrieve supporting document content.
-- Generate accurate, context-aware responses.
-- Provide references to source documents and page numbers.
-- Manage document knowledge efficiently.
+- 🧠 Understand employee questions.
+- 🔍 Identify relevant enterprise information.
+- 📄 Retrieve supporting document content.
+- 💬 Generate accurate, context-aware responses.
+- 📚 Provide references to source documents and page numbers.
+- ⚡ Manage document knowledge efficiently.
 
-## Key Features
+## ✨ Key Features
 
-- PDF document upload and processing.
-- Automatic PDF text extraction.
-- Text chunking and embedding generation.
-- Semantic document search.
-- Retrieval-Augmented Generation (RAG).
-- LangGraph-based agent workflow.
-- LLM-based document relevance grading.
-- Context-aware answer generation using Groq.
-- Source attribution with document name and page number.
-- Redis-based response caching.
-- PostgreSQL chat history management.
-- Document rename and delete functionality.
-- FastAPI REST API endpoints.
-- Streamlit web-based dashboard.
+- 📄 PDF document upload and processing.
+- 📝 Automatic PDF text extraction.
+- ✂️ Text chunking and embedding generation.
+- 🔍 Semantic document search.
+- 🧠 Retrieval-Augmented Generation (RAG).
+- 🤖 LangGraph-based agent workflow.
+- 🎯 LLM-based document relevance grading.
+- 💬 Context-aware answer generation using Groq.
+- 📚 Source attribution with document name and page number.
+- ⚡ Redis-based response caching.
+- 🗄️ PostgreSQL chat history management.
+- 📝 Document rename and delete functionality.
+- 🚀 FastAPI REST API endpoints.
+- 🖥️ Streamlit web-based dashboard.
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 | Category | Technology |
 |---|---|
-| Programming Language | Python |
-| Backend | FastAPI |
-| API Architecture | REST API |
-| Database | PostgreSQL |
-| Cache | Redis / Memurai |
-| Large Language Model | Groq LLM |
-| Agentic AI Framework | LangGraph |
-| RAG Framework | Custom RAG Pipeline |
-| Vector Database | ChromaDB |
-| Embeddings | Sentence Transformers |
-| PDF Processing | PyMuPDF |
-| ORM | SQLAlchemy |
-| Dashboard | Streamlit |
-| API Testing | Swagger UI |
-| Version Control | Git & GitHub |
-| Deployment | Planned – PaaS |
+| 💻 Programming Language | Python |
+| 🚀 Backend | FastAPI |
+| 🔗 API Architecture | REST API |
+| 🗄️ Database | PostgreSQL |
+| ⚡ Cache | Redis / Memurai |
+| 🧠 Large Language Model | Groq LLM |
+| 🤖 Agentic AI Framework | LangGraph |
+| 📚 RAG Framework | Custom RAG Pipeline |
+| 🔍 Vector Database | ChromaDB |
+| 🧮 Embeddings | Sentence Transformers |
+| 📄 PDF Processing | PyMuPDF |
+| 🔧 ORM | SQLAlchemy |
+| 🖥️ Dashboard | Streamlit |
+| 🧪 API Testing | Swagger UI |
+| 🌐 Version Control | Git & GitHub |
+| ☁️ Deployment | Planned – PaaS |
 
-## System Architecture
+## 🏗️ System Architecture
 
-1. Users upload PDF documents through the Streamlit dashboard.
-2. FastAPI handles document upload requests.
-3. PyMuPDF extracts text from uploaded PDFs.
-4. Extracted text is divided into smaller chunks.
-5. Sentence Transformers generate vector embeddings.
-6. ChromaDB stores document chunks and embeddings.
-7. Users submit natural language questions through the AI Assistant.
-8. Redis checks whether an answer is already cached.
-9. On a cache miss, LangGraph executes the agent workflow.
-10. ChromaDB retrieves relevant document chunks.
-11. An LLM-based relevance grader evaluates retrieved content.
-12. Groq generates an answer using relevant document context.
-13. The system returns the answer with source document and page references.
-14. PostgreSQL stores the conversation history.
+The application follows a document processing and retrieval-based question-answering workflow.
 
-## Project Structure
+1. 📤 Users upload PDF documents through the Streamlit dashboard.
+2. 🚀 FastAPI handles document upload requests.
+3. 📄 PyMuPDF extracts text from uploaded PDFs.
+4. ✂️ Extracted text is divided into smaller chunks.
+5. 🧮 Sentence Transformers generate vector embeddings.
+6. 🔍 ChromaDB stores document chunks and embeddings.
+7. 💬 Users submit natural language questions through the AI Assistant.
+8. ⚡ Redis checks whether an answer is already cached.
+9. 🤖 On a cache miss, LangGraph executes the agent workflow.
+10. 🔎 ChromaDB retrieves relevant document chunks.
+11. 🎯 An LLM-based relevance grader evaluates retrieved content.
+12. 🧠 Groq generates an answer using relevant document context.
+13. 📚 The system returns the answer with source document and page references.
+14. 🗄️ PostgreSQL stores the conversation history.
+
+## 📂 Project Structure
 
 ```text
 AI_Document_Intelligence/
@@ -114,39 +122,39 @@ AI_Document_Intelligence/
 └── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/prathameshdeshpande1553/DocuMind-AI
-```
-
-### 2. Navigate to the Project Directory
+### 1️⃣ Clone the Repository
 
 ```bash
-cd AI_Document_Intelligence
+git clone https://github.com/prathameshdeshpande1553/DocuMind-AI.git
 ```
 
-### 3. Create a Virtual Environment
+### 2️⃣ Navigate to the Project Directory
+
+```bash
+cd DocuMind-AI
+```
+
+### 3️⃣ Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it in Windows PowerShell:
+Activate the environment in Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+### 4️⃣ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### 5️⃣ Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
@@ -163,29 +171,34 @@ DB_PORT=5433
 DB_NAME=documind_ai
 ```
 
-Never commit `.env` or expose API keys and database credentials.
+⚠️ **Security Note:** Never commit `.env` files or expose API keys and database credentials on GitHub.
 
-### 6. Start Required Services
+### 6️⃣ Start Required Services
 
-Ensure PostgreSQL and Redis-compatible Memurai are running.
+Ensure the following services are running:
 
-### 7. Create Database Tables
+- 🗄️ PostgreSQL database.
+- ⚡ Redis-compatible Memurai service.
+
+### 7️⃣ Create Database Tables
 
 ```bash
 python create_tables.py
 ```
 
-### 8. Run FastAPI Backend
+### 8️⃣ Run FastAPI Backend
 
 ```bash
 uvicorn backend.main:app --reload
 ```
 
-API Documentation:
+Open the API documentation in your browser:
 
-`http://127.0.0.1:8000/docs`
+```text
+http://127.0.0.1:8000/docs
+```
 
-### 9. Run Streamlit Dashboard
+### 9️⃣ Run Streamlit Dashboard
 
 Open another terminal and execute:
 
@@ -193,7 +206,9 @@ Open another terminal and execute:
 streamlit run frontend/app.py
 ```
 
-## API Endpoints
+The DocuMind AI dashboard will open in your browser.
+
+## 🔗 API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -206,25 +221,39 @@ streamlit run frontend/app.py
 | PUT | `/documents/{document_id}` | Rename a document |
 | GET | `/health` | Check API health |
 
-## Testing
+## 🧪 Testing
 
 The following workflows have been tested:
 
-- PDF document retrieval.
-- Relevant question answering.
-- Irrelevant question fallback.
-- Source document and page attribution.
-- Redis cache MISS.
-- Redis cache HIT.
-- PostgreSQL chat history integration.
+- 📄 PDF document retrieval.
+- 💬 Relevant question answering.
+- 🚫 Irrelevant question fallback.
+- 📚 Source document and page attribution.
+- ⚡ Redis cache MISS.
+- 🚀 Redis cache HIT.
+- 🗄️ PostgreSQL chat history integration.
 
-API testing has been performed through FastAPI Swagger UI. Further Postman validation is planned.
+API testing has been performed through FastAPI Swagger UI.
 
-## Project Status
+Further Postman validation is planned.
 
-Core application functionality has been implemented and tested locally.
+## 📊 Project Status
 
-Remaining work includes:
+**Current Status: Core Application Implemented and Tested Locally ✅**
+
+Completed functionality includes:
+
+- PDF document processing.
+- RAG-based question answering.
+- LangGraph agent workflow.
+- Groq LLM integration.
+- ChromaDB vector storage.
+- PostgreSQL database integration.
+- Redis response caching.
+- FastAPI backend.
+- Streamlit dashboard.
+
+### 🚧 Remaining Work
 
 - Additional reliability and error-handling improvements.
 - Postman API testing.
@@ -233,14 +262,27 @@ Remaining work includes:
 - Public application and backend API URLs.
 - LinkedIn project progress documentation.
 
-## Future Enhancements
+## 🔮 Future Enhancements
 
-- Support for additional document formats.
-- Advanced agentic workflows.
-- Improved retrieval accuracy.
-- Enterprise authentication and access control.
-- Production deployment and scalability.
+- 📁 Support for additional document formats.
+- 🤖 Advanced agentic workflows.
+- 🎯 Improved retrieval accuracy.
+- 🔐 Enterprise authentication and access control.
+- ☁️ Production deployment and scalability.
 
-## Developer
+## 👨‍💻 Developer
 
-Developed as an AI Engineering portfolio project to demonstrate practical implementation of Retrieval-Augmented Generation, Agentic AI, backend development, vector databases, and enterprise knowledge management.
+Developed as an AI Engineering portfolio project to demonstrate practical implementation of:
+
+- Retrieval-Augmented Generation (RAG).
+- Agentic AI and LangGraph.
+- Large Language Models (LLMs).
+- Backend development using FastAPI.
+- Vector databases and semantic search.
+- Enterprise knowledge management.
+
+**GitHub Repository:**  
+https://github.com/prathameshdeshpande1553/DocuMind-AI
+
+---
+⭐ If you find this project interesting, consider giving it a star!
