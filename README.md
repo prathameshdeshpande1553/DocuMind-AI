@@ -277,8 +277,6 @@ Completed functionality includes:
 
 ## 👨‍💻 Developer
 
-## 👨‍💻 Developer
-
 **Prathamesh Deshpande**  
 Aspiring AI Engineer | Python | Machine Learning | Deep Learning | Generative AI
 
