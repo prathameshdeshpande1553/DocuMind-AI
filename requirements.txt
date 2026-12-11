@@ -145,3 +145,4 @@ wheel==0.48.0
 xxhash==4.1.0
 yarl==1.25.1
 zstandard==0.26.0
+redis==8.2.0 
