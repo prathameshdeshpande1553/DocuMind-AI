@@ -17,3 +17,16 @@ env/
 
 # Database files
 *.db
+
+# Conda environment
+.conda/
+
+# Environment variables
+.env.*
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

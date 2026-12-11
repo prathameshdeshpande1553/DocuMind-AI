@@ -94,6 +94,10 @@ def grade_documents(state: AgentState):
 
         decision = response.choices[0].message.content.strip().upper()
 
+        decision = decision.split()[0].strip(".,:;!?") if decision else ""
+
+        print("Relevance Grader Decision:", decision)
+
         if decision == "YES":
 
             relevant_documents.append(document)
