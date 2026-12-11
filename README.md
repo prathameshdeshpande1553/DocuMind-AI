@@ -1,7 +1,7 @@
 # 🤖 DocuMind AI – AI Document Intelligence & Enterprise Knowledge Assistant
 
 <p align="center">
-  <b>Transforming Enterprise Documents into Intelligent, Searchable Knowledge</b>
+  <b>Transforming Enterprise Documents into Intelligent and Searchable Knowledge</b>
 </p>
 
 ---
@@ -10,9 +10,9 @@
 
 DocuMind AI is an AI-powered Enterprise Knowledge Assistant designed to transform unstructured organizational documents into searchable knowledge.
 
-It enables employees to upload PDF documents, ask questions in natural language, and receive contextual, source-backed answers using **Retrieval-Augmented Generation (RAG)** and **Agentic AI**.
+It enables employees to upload PDF documents, ask questions in natural language and receive contextual, source-backed answers using **Retrieval-Augmented Generation (RAG)** and **Agentic AI**.
 
-The platform combines FastAPI, LangGraph, Groq LLM, ChromaDB, PostgreSQL, and Redis to provide intelligent document retrieval, answer generation, source attribution, and response caching.
+The platform combines FastAPI, LangGraph, Groq LLM, ChromaDB, PostgreSQL and Redis to provide intelligent document retrieval, answer generation, source attribution and response caching.
 
 ## 🎯 Project Objective
 
@@ -21,7 +21,7 @@ To develop a RAG-powered agentic knowledge assistant that can:
 - 🧠 Understand employee questions.
 - 🔍 Identify relevant enterprise information.
 - 📄 Retrieve supporting document content.
-- 💬 Generate accurate, context-aware responses.
+- 💬 Generate accurate and context-aware responses.
 - 📚 Provide references to source documents and page numbers.
 - ⚡ Manage document knowledge efficiently.
 
@@ -47,19 +47,23 @@ To develop a RAG-powered agentic knowledge assistant that can:
 | Category | Technology |
 |---|---|
 | 💻 Programming Language | Python |
-| 🚀 Backend | FastAPI |
+| 🚀 Backend Framework | FastAPI |
 | 🔗 API Architecture | REST API |
-| 🗄️ Database | PostgreSQL |
-| ⚡ Cache | Redis / Memurai |
-| 🧠 Large Language Model | Groq LLM |
+| ⚙️ ASGI Server | Uvicorn |
+| 🗄️ Relational Database | PostgreSQL |
+| ⚡ Caching System | Redis / Memurai |
+| 🧠 Large Language Model | Groq LLM API |
 | 🤖 Agentic AI Framework | LangGraph |
-| 📚 RAG Framework | Custom RAG Pipeline |
+| 📚 RAG Pipeline | Custom RAG Pipeline |
+| 🧩 Text Processing | LangChain Text Splitters |
 | 🔍 Vector Database | ChromaDB |
 | 🧮 Embeddings | Sentence Transformers |
 | 📄 PDF Processing | PyMuPDF |
 | 🔧 ORM | SQLAlchemy |
-| 🖥️ Dashboard | Streamlit |
-| 🧪 API Testing | Swagger UI |
+| ✅ Data Validation | Pydantic |
+| 🔐 Environment Configuration | Python-dotenv |
+| 🖥️ Frontend Dashboard | Streamlit |
+| 🧪 API Documentation & Testing | Swagger UI (OpenAPI) |
 | 🌐 Version Control | Git & GitHub |
 | ☁️ Deployment | Planned – PaaS |
 
@@ -273,17 +277,17 @@ Completed functionality includes:
 
 ## 👨‍💻 Developer
 
-Developed as an AI Engineering portfolio project to demonstrate practical implementation of:
+## 👨‍💻 Developer
 
-- Retrieval-Augmented Generation (RAG).
-- Agentic AI and LangGraph.
-- Large Language Models (LLMs).
-- Backend development using FastAPI.
-- Vector databases and semantic search.
-- Enterprise knowledge management.
+**Prathamesh Deshpande**  
+Aspiring AI Engineer | Python | Machine Learning | Deep Learning | Generative AI
 
-**GitHub Repository:**  
-https://github.com/prathameshdeshpande1553/DocuMind-AI
+This project was developed as part of my journey toward becoming an AI Engineer, focusing on building practical AI-powered applications using modern AI technologies.
+
+**GitHub:** [Prathamesh Deshpande](https://github.com/prathameshdeshpande1553)
+
+**Project Repository:** [DocuMind AI](https://github.com/prathameshdeshpande1553/DocuMind-AI)
 
 ---
+
 ⭐ If you find this project interesting, consider giving it a star!
