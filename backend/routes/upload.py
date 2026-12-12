@@ -2,27 +2,30 @@ import os
 import shutil
 
 from pathlib import Path
+
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pydantic import BaseModel
 
 from backend.rag.document_processor import process_document
+from backend.rag.vector_store import get_collection
 
 from database.connection import SessionLocal
 from database.models import Document
-from backend.rag.vector_store import get_collection
-
 
 
 router = APIRouter()
+
 
 class DocumentUpdate(BaseModel):
     filename: str
 
 
-# Project directory
+# --------------------------------
+# Project Directory
+# --------------------------------
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-# Documents directory
 UPLOAD_DIR = Path(
     os.getenv("UPLOAD_DIR", str(BASE_DIR / "documents"))
 )
@@ -69,13 +72,13 @@ async def upload_document(file: UploadFile = File(...)):
             # Generate document ID
             db.flush()
 
-            # Step 4: Process PDF using unique document ID
+            # Step 4: Process PDF
             result = process_document(
                 str(file_path),
                 document.id
             )
 
-            # Step 5: Update actual chunk count
+            # Step 5: Update chunk count
             document.total_chunks = result.get(
                 "total_chunks", 0
             )
@@ -98,8 +101,10 @@ async def upload_document(file: UploadFile = File(...)):
             "total_chunks": result.get("total_chunks", 0)
         }
 
-    except Exception as e:
+    except HTTPException:
+        raise
 
+    except Exception as e:
         raise HTTPException(
             status_code=500,
             detail=str(e)
@@ -140,6 +145,7 @@ async def get_documents():
     finally:
         db.close()
 
+
 # --------------------------------
 # API 3: Delete Document
 # --------------------------------
@@ -162,6 +168,10 @@ async def delete_document(document_id: int):
                 detail="Document not found"
             )
 
+        # Store document details
+        filename = document.filename
+        file_path = Path(document.file_path)
+
         # Step 2: Delete chunks from ChromaDB
         collection = get_collection()
 
@@ -169,28 +179,24 @@ async def delete_document(document_id: int):
             where={"document_id": document_id}
         )
 
-        # Step 3: Check whether another record uses same PDF
+        # Step 3: Check duplicate file records
         other_documents = db.query(Document).filter(
             Document.file_path == document.file_path,
             Document.id != document_id
         ).count()
 
-        # Step 4: Delete PDF file if no other record uses it
-        if other_documents == 0:
-
-            file_path = Path(document.file_path)
-
-            if file_path.exists():
-                file_path.unlink()
-
-        # Step 5: Delete PostgreSQL record
+        # Step 4: Delete PostgreSQL record
         db.delete(document)
         db.commit()
+
+        # Step 5: Delete PDF if no other record uses it
+        if other_documents == 0 and file_path.exists():
+            file_path.unlink()
 
         return {
             "message": "Document deleted successfully",
             "document_id": document_id,
-            "filename": document.filename
+            "filename": filename
         }
 
     except HTTPException:
@@ -206,6 +212,7 @@ async def delete_document(document_id: int):
 
     finally:
         db.close()
+
 
 # --------------------------------
 # API 4: Update Document
@@ -233,18 +240,20 @@ async def update_document(
             )
 
         # Step 2: Validate filename
-        new_filename = os.path.basename(data.filename.strip())
-
-        if not new_filename.lower().endswith(".pdf"):
-            raise HTTPException(
-                status_code=400,
-                detail="Filename must end with .pdf"
-            )
+        new_filename = os.path.basename(
+            data.filename.strip()
+        )
 
         if not new_filename:
             raise HTTPException(
                 status_code=400,
                 detail="Filename cannot be empty"
+            )
+
+        if not new_filename.lower().endswith(".pdf"):
+            raise HTTPException(
+                status_code=400,
+                detail="Filename must end with .pdf"
             )
 
         # Step 3: Check duplicate filename
@@ -300,6 +309,7 @@ async def update_document(
 
         db.commit()
 
+        # Step 7: Return response
         return {
             "message": "Document updated successfully",
             "document_id": document_id,
@@ -318,4 +328,4 @@ async def update_document(
         )
 
     finally:
-        db.close()   
+        db.close()
