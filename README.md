@@ -4,6 +4,13 @@
   <b>Transforming Enterprise Documents into Intelligent and Searchable Knowledge</b>
 </p>
 
+## 🌐 Live Project Links
+
+- **Live Application:** https://documind-ai-b5xxaqxwexthj9az6eegu4.streamlit.app/
+- **Backend API:** https://documind-ai-backend-8lst.onrender.com
+- **Swagger API Documentation:** https://documind-ai-backend-8lst.onrender.com/docs
+- **GitHub Repository:** https://github.com/prathameshdeshpande1553/DocuMind-AI
+
 ---
 
 ## 📌 Project Overview
@@ -65,7 +72,8 @@ To develop a RAG-powered agentic knowledge assistant that can:
 | 🖥️ Frontend Dashboard | Streamlit |
 | 🧪 API Documentation & Testing | Swagger UI (OpenAPI) |
 | 🌐 Version Control | Git & GitHub |
-| ☁️ Deployment | Planned – PaaS |
+| ☁️ Backend Hosting | Render |
+| 🖥️ Frontend Hosting | Streamlit Community Cloud |
 
 ## 🏗️ System Architecture
 
@@ -119,7 +127,8 @@ AI_Document_Intelligence/
 │   └── models.py
 │
 ├── frontend/
-│   └── app.py
+│   ├── app.py
+│   └── requirements.txt
 │
 ├── create_tables.py
 ├── requirements.txt
@@ -208,6 +217,12 @@ http://127.0.0.1:8000/docs
 Open another terminal and execute:
 
 ```bash
+pip install -r frontend/requirements.txt
+```
+
+Then run:
+
+```bash
 streamlit run frontend/app.py
 ```
 
@@ -244,7 +259,7 @@ Further Postman validation is planned.
 
 ## 📊 Project Status
 
-**Current Status: Core Application Implemented and Tested Locally ✅**
+**Current Status: Successfully Deployed and Tested on Cloud ✅**
 
 Completed functionality includes:
 
@@ -262,9 +277,6 @@ Completed functionality includes:
 
 - Additional reliability and error-handling improvements.
 - Postman API testing.
-- Final end-to-end testing.
-- PaaS deployment.
-- Public application and backend API URLs.
 - LinkedIn project progress documentation.
 
 ## 🔮 Future Enhancements
@@ -273,7 +285,7 @@ Completed functionality includes:
 - 🤖 Advanced agentic workflows.
 - 🎯 Improved retrieval accuracy.
 - 🔐 Enterprise authentication and access control.
-- ☁️ Production deployment and scalability.
+- ☁️ Improved deployment scalability.
 
 ## 👨‍💻 Developer
 
