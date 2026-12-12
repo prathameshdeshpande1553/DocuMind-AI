@@ -1,3 +1,4 @@
+import os
 import chromadb
 import uuid
 from pathlib import Path
@@ -5,8 +6,12 @@ from pathlib import Path
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-# Persistent vector database
-VECTOR_DB_PATH = BASE_DIR / "vector_db"
+# Persistent vector database path
+VECTOR_DB_PATH = Path(
+    os.getenv("VECTOR_DB_PATH", str(BASE_DIR / "vector_db"))
+)
+
+VECTOR_DB_PATH.mkdir(parents=True, exist_ok=True)
 
 client = chromadb.PersistentClient(
     path=str(VECTOR_DB_PATH)

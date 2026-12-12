@@ -23,7 +23,9 @@ class DocumentUpdate(BaseModel):
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 # Documents directory
-UPLOAD_DIR = BASE_DIR / "documents"
+UPLOAD_DIR = Path(
+    os.getenv("UPLOAD_DIR", str(BASE_DIR / "documents"))
+)
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
